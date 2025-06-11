@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './components/responsive-table.css';
+
+/* Tailwind CSS v4 Configuration */
+@theme {
+    /* Fonts */
+    --font-sans: 'Univia Pro', ui-sans-serif, system-ui, sans-serif;
+    --font-title: 'Library 3 AM', serif;
+
+    /* Colors - Based on theme images */
+    --color-background: #0a2550; /* Dark blue background from theme image */
+    --color-foreground: #4ecdc4; /* Teal/cyan text color */
+    --color-card: #0c2d5e; /* Slightly lighter blue for cards */
+    --color-card-foreground: #4ecdc4; /* Teal/cyan text color */
+    --color-primary: #0a2550; /* Dark blue from theme image */
+    --color-primary-foreground: #4ecdc4; /* Teal/cyan text color */
+    --color-secondary: #4ecdc4; /* Teal/cyan as secondary color */
+    --color-secondary-foreground: #0a2550; /* Dark blue */
+    --color-muted: #1e3a6d; /* Slightly lighter blue */
+    --color-muted-foreground: #8fe0db; /* Muted teal */
+    --color-accent: #4ecdc4; /* Teal/cyan accent */
+    --color-accent-foreground: #0a2550; /* Dark blue */
+    --color-border: #1e3a6d; /* Slightly lighter blue for borders */
+
+    /* Border Radius */
+    --radius: 0.625rem;
+}
+
+/* Compatibility layer for existing code */
+:root {
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --card: var(--color-card);
+    --card-foreground: var(--color-card-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-accent-foreground);
+    --border: var(--color-border);
+}
+
+/* Dark mode theme */
+@theme dark {
+    /* Colors - Darker Blue Theme based on theme images */
+    --color-background: #081d40; /* Darker blue background from theme image */
+    --color-foreground: #5fede4; /* Brighter teal/cyan text */
+    --color-card: #0a2550; /* Slightly lighter blue for cards */
+    --color-card-foreground: #5fede4; /* Brighter teal/cyan text */
+    --color-primary: #5fede4; /* Bright teal/cyan as primary */
+    --color-primary-foreground: #081d40; /* Darker blue */
+    --color-secondary: #0a2550; /* Slightly lighter blue */
+    --color-secondary-foreground: #5fede4; /* Bright teal/cyan */
+    --color-muted: #163561; /* Slightly lighter blue */
+    --color-muted-foreground: #a0f5f0; /* Muted teal */
+    --color-accent: #5fede4; /* Bright teal/cyan accent */
+    --color-accent-foreground: #081d40; /* Darker blue */
+    --color-border: #163561; /* Slightly lighter blue for borders */
+}
+
+@layer base {
+    body {
+        @apply bg-background text-foreground;
+        font-family: var(--font-sans);
+    }
+
+    /* Specific style for the admin panel logo */
+    .no-hover {
+        pointer-events: auto !important;
+    }
+
+    .no-hover:hover {
+        background-color: transparent !important;
+        color: inherit !important;
+    }
+
+    /* Target the specific sidebar header to remove hover effects */
+    [data-sidebar='header'] a:hover,
+    [data-sidebar='header'] div:hover {
+        background-color: transparent !important;
+    }
+
+    /* Use Library 3 AM font for h1 headings and larger text elements as shown in the theme image */
+    h1,
+    .text-4xl,
+    .text-5xl,
+    .text-6xl,
+    .text-7xl,
+    .text-8xl,
+    .text-9xl,
+    .text-heading-1,
+    .text-heading-2,
+    .text-heading-3,
+    .hero-title,
+    .main-title,
+    .display-title {
+        font-family: var(--font-title);
+        font-weight: normal;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--color-primary-foreground);
+    }
+
+    /* Base size for h1 */
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    /* Responsive typography */
+    @media (max-width: 768px) {
+        h1,
+        .text-4xl,
+        .text-5xl,
+        .text-6xl,
+        .text-7xl,
+        .text-8xl,
+        .text-9xl,
+        .text-heading-1,
+        .text-heading-2,
+        .text-heading-3,
+        .hero-title,
+        .main-title,
+        .display-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+        }
+    }
+
+    @media (max-width: 480px) {
+        h1,
+        .text-4xl,
+        .text-5xl,
+        .text-6xl,
+        .text-7xl,
+        .text-8xl,
+        .text-9xl,
+        .text-heading-1,
+        .text-heading-2,
+        .text-heading-3,
+        .hero-title,
+        .main-title,
+        .display-title {
+            font-size: clamp(2rem, 8vw, 2.5rem);
+        }
+    }
+
+    /* Use Univia Pro for other headings */
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-sans);
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    /* Use Library 3 AM font for title text */
+    .title-text,
+    .marketing-title {
+        font-family: var(--font-title);
+        font-weight: normal;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+    }
+}
